@@ -31,15 +31,29 @@ Sistem pencatatan pengeluaran otomatis berbasis **Gemini API (`gemini-2.5-flash`
    pip install -r requirements.txt
    ```
 
-2. Salin `.env.example` menjadi `.env`, lalu isi kredensial Anda:
+2. Dapatkan Gemini API key:
+   - Buka [Google AI Studio API keys](https://aistudio.google.com/app/apikey) dan masuk dengan akun Google.
+   - Pilih atau buat project Google Cloud, lalu buat API key.
+   - Salin key tersebut untuk diisikan sebagai nilai `GEMINI_API_KEY` di `.env`.
+
+3. Buat kredensial Service Account untuk Google Sheets dan Drive:
+   - Buka [Google Cloud Console](https://console.cloud.google.com/) dan pilih atau buat project.
+   - Di **APIs & Services > Library**, aktifkan **Google Sheets API** dan **Google Drive API**.
+   - Buka **IAM & Admin > Service Accounts**, pilih **Create service account**, lalu ikuti langkah pembuatan.
+   - Buka Service Account yang dibuat, pilih **Keys > Add key > Create new key > JSON**. Unduh file JSON.
+   - Letakkan file tersebut di direktori utama proyek dengan nama `service-account-key.json`, atau atur `SERVICE_ACCOUNT_FILE` ke lokasi file yang dipilih.
+   - Bagikan Google Spreadsheet dan folder Google Drive tujuan kepada alamat `client_email` di file JSON. Berikan akses **Editor**; untuk folder di Shared Drive, gunakan peran yang mengizinkan Service Account menambah dan memindahkan file, misalnya **Content manager**.
+
+4. Salin `.env.example` menjadi `.env`, lalu isi konfigurasi:
    ```bash
    cp .env.example .env
    ```
-   - `GEMINI_API_KEY`: API key dari [Google AI Studio](https://aistudio.google.com/).
+   - `GEMINI_API_KEY`: API key yang dibuat di Google AI Studio.
    - `SPREADSHEET_ID`: ID dari URL Google Spreadsheet tujuan.
    - `DRIVE_FOLDER_ID`: ID folder Google Drive untuk menerima struk. ID ada di URL folder setelah `/folders/`.
+   - `SERVICE_ACCOUNT_FILE`: path ke file JSON Service Account (default: `service-account-key.json`).
 
-3. Simpan file kredensial Service Account Google Cloud sebagai `service-account-key.json` di direktori proyek, dan pastikan email `client_email` di dalamnya diberi akses **Editor** pada Google Spreadsheet serta folder Google Drive tujuan. API Google Drive harus diaktifkan pada project Google Cloud yang sama.
+   **Jangan bagikan API key atau file Service Account, dan jangan commit keduanya ke repositori.** File `.env` dan `service-account-key.json` sudah dicantumkan di `.gitignore`.
 
 ## Cara Menjalankan
 
