@@ -1,0 +1,31 @@
+# Secrets & Credentials
+.env
+service-account-key.json
+*-key.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+
+# Watch folder runtime files
+watch_folder/*
+!watch_folder/processed/
+!watch_folder/failed/
+!watch_folder/.gitkeep
+watch_folder/processed/*
+!watch_folder/processed/.gitkeep
+watch_folder/failed/*
+!watch_folder/failed/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
